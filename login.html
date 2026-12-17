@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in to Kanonix</title>
+<meta name="description" content="Log in to your Kanonix account.">
+<meta property="og:title" content="Log in to Kanonix">
+<meta property="og:description" content="Log in to your Kanonix account.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site wrap">
+<a class="brand" href="index.html"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0E1A2B"/><path d="M11 10V30M11 23H17V17H23V11H29M17 23L27 30" fill="none" stroke="#F5F4EF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="11" r="3.5" fill="#F97316"/></svg><span>Kanonix</span></a>
+<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="app.html">Demo</a><a href="pricing.html">Pricing</a><a href="risk.html">Risk</a><a class="btn dark" href="login.html">Log in</a></nav>
+</header>
+<main>
+
+<section class="wrap"><div class="authbox card">
+<h1 style="font-size:30px">Log in</h1>
+<p>Use the email address you signed up with.</p>
+<form class="auth" id="login" novalidate>
+<label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+<label for="password">Password<input id="password" name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+<button class="btn primary block" type="submit">Log in</button>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+</form>
+<p style="font-size:14px">No account yet? Accounts open together with the plans. <a href="pricing.html">Join the waitlist</a>.</p>
+</div></section>
+</main>
+<footer class="site wrap">
+<div class="col"><b>Kanonix</b><span>Rule-based research for Indian and US stocks.</span><span>Bengaluru, India</span></div>
+<div class="cols">
+<div class="col"><strong>Product</strong><a href="how-it-works.html">How it works</a><a href="app.html">Demo</a><a href="pricing.html">Pricing</a><a href="login.html">Log in</a></div>
+<div class="col"><strong>Company</strong><a href="risk.html">Risk and disclosures</a><a href="mailto:prathap@kanonix.in">prathap@kanonix.in</a></div>
+</div>
+<p class="fine">© 2026 Kanonix. Not registered with SEBI as an investment adviser, research analyst or portfolio manager. Nothing on this site is investment advice. Investments in the securities market are subject to market risks.</p>
+</footer>
+<script>
+// Sign-in is not connected yet. Nothing typed here is sent or stored anywhere.
+// To switch it on, connect an authentication service (for example Supabase Auth
+// or Firebase Authentication) and replace the body of signIn() with its call.
+async function signIn(email, password) {
+  return { ok: false, message: "Accounts are not open yet. Nothing you typed was sent. Join the waitlist on the Pricing page." };
+}
+document.getElementById("login").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  var msg = document.getElementById("msg"), email = document.getElementById("email"), pw = document.getElementById("password");
+  if (!email.checkValidity()) { msg.textContent = "Enter a valid email address."; email.focus(); return; }
+  if (!pw.checkValidity()) { msg.textContent = "Enter your password (at least 8 characters)."; pw.focus(); return; }
+  var r = await signIn(email.value, pw.value);
+  msg.textContent = r.message; pw.value = "";
+});
+</script>
+</body>
+</html>

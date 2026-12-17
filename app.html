@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanonix demo – customer journey</title>
+<meta name="description" content="A clickable demo of the Kanonix customer journey with sample data only.">
+<meta property="og:title" content="Kanonix demo – customer journey">
+<meta property="og:description" content="A clickable demo of the Kanonix customer journey with sample data only.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site wrap">
+<a class="brand" href="index.html"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0E1A2B"/><path d="M11 10V30M11 23H17V17H23V11H29M17 23L27 30" fill="none" stroke="#F5F4EF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="11" r="3.5" fill="#F97316"/></svg><span>Kanonix</span></a>
+<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="app.html" aria-current="page">Demo</a><a href="pricing.html">Pricing</a><a href="risk.html">Risk</a><a class="btn dark" href="login.html">Log in</a></nav>
+</header>
+<main>
+<section class="wrap page-head"><p class="tag" style="align-self:flex-start">Demo · sample data only</p><h1>See the customer journey</h1><p>Click through each step. Nothing here is real: no account is created, no payment is taken, no broker is contacted and no order is placed.</p></section>
+<section class="wrap sec" style="padding-top:32px">
+<ol class="steps" id="steps" aria-label="Progress"></ol>
+<div class="card appcard" id="stage" aria-live="polite"></div>
+</section>
+
+</main>
+<footer class="site wrap">
+<div class="col"><b>Kanonix</b><span>Rule-based research for Indian and US stocks.</span><span>Bengaluru, India</span></div>
+<div class="cols">
+<div class="col"><strong>Product</strong><a href="how-it-works.html">How it works</a><a href="app.html">Demo</a><a href="pricing.html">Pricing</a><a href="login.html">Log in</a></div>
+<div class="col"><strong>Company</strong><a href="risk.html">Risk and disclosures</a><a href="mailto:prathap@kanonix.in">prathap@kanonix.in</a></div>
+</div>
+<p class="fine">© 2026 Kanonix. Not registered with SEBI as an investment adviser, research analyst or portfolio manager. Nothing on this site is investment advice. Investments in the securities market are subject to market risks.</p>
+</footer>
+<style>
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.steps li{font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;background:#ECEBE5;color:#3A4657}
+.steps li.on{background:#0E1A2B;color:#F5F4EF}.steps li.ok{background:#D9F2EE;color:#0F5F59}
+.appcard{gap:20px;padding:32px}.appcard h2{font-size:28px}.appcard>p{font-size:16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.opt{font:inherit;text-align:left;background:#fff;border:1.5px solid #B9B6AA;border-radius:10px;padding:16px;cursor:pointer;color:#0E1A2B;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.opt b{font-size:16px}.opt span{font-size:14px;color:#3A4657}
+.opt[aria-pressed=true]{border-color:#C2410C;background:#FDE8D7}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.stat{background:#F5F4EF;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.stat span{font-size:13px;color:#586374}.stat b{font-family:'Space Grotesk',sans-serif;font-size:20px}
+.trade{border:1px solid #E2E0D8;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.trade .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.trade .hd b{font-size:17px}
+.side{font-size:12px;font-weight:700;padding:5px 9px;border-radius:6px}
+.side.buy{background:#D9F2EE;color:#0F5F59}.side.sell{background:#FDE8D7;color:#9A3412}
+.trade ul{margin:0;padding-left:20px;font-size:15px;color:#3A4657;display:flex;flex-direction:column;gap:4px}
+.trade .plan{font-size:14px;color:#586374}
+.btn.small{padding:10px 16px;font-size:14px}
+.hint{font-size:14px;color:#586374}
+@media (max-width:600px){.appcard{padding:20px}}
+</style>
+<script>
+var STEPS=["Sign up","KYC","Subscribe","Connect broker","Trading mode","Rules","Dashboard"];
+function fresh(){return {i:0,broker:null,mode:"ask",rules:"preset",paused:false,done:{}};}
+var S=fresh();
+var BROKERS=["Zerodha","Upstox","Angel One","Paytm Money","Dhan","Other broker"];
+var TRADES=[
+ {id:1,side:"buy",t:"SAMPLE-A",q:2,p:"1,240",why:["Price is above its 20-day average","20-day average is above the 50-day average","Up 12% over the last 60 trading days","RSI is 58, below the overbought limit of 70"],plan:"Exit plan: stop-loss ₹1,178 · target ₹1,364 · time limit 20 trading days"},
+ {id:2,side:"sell",t:"SAMPLE-B",q:5,p:"412",why:["Fell 5% below the entry price of ₹434","Stop-loss rule triggered"],plan:"Result of this sample trade: loss of ₹110 before charges"},
+ {id:3,side:"sell",t:"SAMPLE-C",q:1,p:"2,860",why:["Rose 10% above the entry price of ₹2,600","Target rule triggered"],plan:"Result of this sample trade: gain of ₹260 before charges"}];
+function h(tag,html){return "<"+tag+">"+html+"</"+tag+">";}
+function next(label){return '<div><button class="btn primary" id="next">'+label+"</button></div>";}
+function stat(k,v){return '<div class="stat"><span>'+k+"</span><b>"+v+"</b></div>";}
+function opt(attr,val,on,title,sub){return '<button class="opt" data-'+attr+'="'+val+'" aria-pressed="'+on+'"><b>'+title+"</b><span>"+sub+"</span></button>";}
+function draw(){
+ document.getElementById("steps").innerHTML=STEPS.map(function(s,k){return '<li class="'+(k===S.i?"on":k<S.i?"ok":"")+'">'+(k+1)+". "+s+"</li>";}).join("");
+ var x="";
+ if(S.i===0)x=h("h2","Create an account")+h("p","The customer signs up with an email address and a password, then confirms the email.")+'<p class="hint">In this demo no details are asked for or stored.</p>'+next("Simulate sign-up");
+ if(S.i===1)x=h("h2","Complete KYC")+h("p","Identity is verified through a regulated KYC provider (for example DigiLocker or a KYC registration agency). Kanonix receives only the result: verified or not.")+'<ul class="clean"><li>PAN and address check</li><li>Risk questionnaire: how much loss the customer can accept</li><li>Consent to the terms and risk disclosure</li></ul><p class="hint">KYC cannot list which brokers a person uses. The customer chooses the broker in step 4.</p>'+next("Simulate KYC verified");
+ if(S.i===2)x=h("h2","Choose a plan and pay")+h("p","The monthly subscription is paid through a payment gateway before any trading starts.")+'<div class="opts">'+stat("Plan","Plus")+stat("Price","₹[PRICE] / month")+stat("Billing","Cancel any time")+'</div><p class="hint">Demo only: no payment page opens and nothing is charged.</p>'+next("Simulate payment");
+ if(S.i===3)x=h("h2","Connect a broker account")+h("p","The customer picks their broker and logs in on the broker’s own page. Kanonix never sees the broker password; it receives a permission token that the customer can cancel at any time.")+'<div class="opts">'+BROKERS.map(function(b){return opt("broker",b,S.broker===b,b,"Log in on the broker’s page");}).join("")+'</div><p class="hint">Under exchange rules the customer logs in again every trading day.</p>'+(S.broker?next("Simulate "+S.broker+" connected"):"");
+ if(S.i===4)x=h("h2","Choose how trades are placed")+'<div class="opts">'+opt("mode","ask",S.mode==="ask","Ask me first","Each trade waits for the customer to approve or skip it.")+opt("mode","auto",S.mode==="auto","Automatic","Trades that pass the customer’s rules are placed without asking, inside limits the customer sets.")+'</div><p class="hint">The customer can switch mode or pause all trading at any time. Automatic mode is offered only where the registration and the broker’s algo approval allow it.</p>'+next("Continue");
+ if(S.i===5)x=h("h2","Pick the rules")+'<div class="opts">'+opt("rules","preset",S.rules==="preset","Preset rules","Trend and momentum entry, 5% stop-loss, 10% target, 20-day time limit.")+opt("rules","own",S.rules==="own","My own rules","Set your own stock list, entry conditions, stop-loss, target and limits.")+'</div><div class="opts">'+stat("Maximum per trade","₹5,000")+stat("Maximum trades per day","3")+stat("Maximum loss per month","₹1,000, then pause")+'</div><p class="hint">Sample limits. The customer sets these before anything runs.</p>'+next("Open the dashboard");
+ if(S.i===6){
+  x='<div class="bar"><h2>Dashboard</h2><div class="row"><button class="btn ghost small" id="mode">Mode: '+(S.mode==="auto"?"Automatic":"Ask me first")+' (switch)</button><button class="btn '+(S.paused?"primary":"dark")+' small" id="pause">'+(S.paused?"Resume trading":"Pause all trading")+"</button></div></div>"+
+  '<div class="opts">'+stat("Broker",S.broker||"Demo broker")+stat("Rules",S.rules==="own"?"My own":"Preset")+stat("Status",S.paused?"Paused":"Running")+"</div>"+
+  h("h3","Trades and the reason for each")+'<p class="hint">Sample trades in made-up stocks. Every trade shows which rule triggered it.</p>'+
+  TRADES.map(function(t){var st=S.done[t.id],act;
+   if(S.paused&&!st)act='<p class="hint">Not placed: trading is paused.</p>';
+   else if(S.mode==="ask"&&!st)act='<div class="row"><button class="btn primary small" data-ok="'+t.id+'">Approve</button><button class="btn ghost small" data-skip="'+t.id+'">Skip</button></div>';
+   else act='<p class="hint">'+(st==="skip"?"Skipped by the customer.":st==="ok"?"Approved by the customer and placed (simulated).":"Placed automatically under the customer’s rules (simulated).")+"</p>";
+   return '<div class="trade"><div class="hd"><b>'+t.side.toUpperCase()+" "+t.q+" × "+t.t+" at ₹"+t.p+'</b><span class="side '+t.side+'">'+(t.side==="buy"?"Entry rule":"Exit rule")+"</span></div><ul>"+t.why.map(function(w){return "<li>"+w+"</li>";}).join("")+'</ul><p class="plan">'+t.plan+"</p>"+act+"</div>";}).join("")+
+  '<div><button class="btn ghost small" id="restart">Start the demo again</button></div>';}
+ document.getElementById("stage").innerHTML=x;
+}
+document.getElementById("stage").addEventListener("click",function(e){
+ var b=e.target.closest("button"); if(!b)return; var d=b.dataset;
+ if(b.id==="next")S.i++;
+ else if(d.broker)S.broker=d.broker;
+ else if(d.mode)S.mode=d.mode;
+ else if(d.rules)S.rules=d.rules;
+ else if(b.id==="mode")S.mode=S.mode==="auto"?"ask":"auto";
+ else if(b.id==="pause")S.paused=!S.paused;
+ else if(d.ok)S.done[d.ok]="ok";
+ else if(d.skip)S.done[d.skip]="skip";
+ else if(b.id==="restart")S=fresh();
+ draw();
+});
+draw();
+</script>
+
+</body>
+</html>
